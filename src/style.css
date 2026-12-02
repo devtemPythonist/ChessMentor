@@ -1,0 +1,631 @@
+/* ================================================================
+   ChessMentor — Telegram uslubidagi dizayn tizimi
+   ================================================================ */
+:root {
+  --bg: #eef3f8;
+  --bg-2: #e3ecf5;
+  --header: rgba(255, 255, 255, 0.72);
+  --card: #ffffff;
+  --card-glass: rgba(255, 255, 255, 0.78);
+  --soft: #f0f5fa;
+  --soft-2: #e6eef6;
+  --text: #0f1b26;
+  --muted: #6b7c8c;
+  --border: rgba(15, 40, 70, 0.08);
+  --accent: #2aabee;
+  --accent-2: #229ed9;
+  --accent-3: #6fd1ff;
+  --accent-text: #ffffff;
+  --accent-soft: rgba(42, 171, 238, 0.12);
+  --grad: linear-gradient(135deg, #3ec1ff 0%, #2aabee 45%, #1b8fd1 100%);
+  --grad-soft: linear-gradient(135deg, rgba(62, 193, 255, 0.16), rgba(27, 143, 209, 0.08));
+  --danger: #e5484d;
+  --success: #31b545;
+  --shadow-sm: 0 1px 2px rgba(16, 42, 70, 0.06), 0 1px 1px rgba(16, 42, 70, 0.04);
+  --shadow: 0 6px 24px -8px rgba(16, 60, 100, 0.18), 0 2px 6px rgba(16, 42, 70, 0.05);
+  --shadow-lg: 0 20px 50px -18px rgba(20, 90, 150, 0.35);
+  --glow: 0 8px 24px -6px rgba(42, 171, 238, 0.55);
+  --r-sm: 10px;
+  --r: 16px;
+  --r-lg: 22px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --blob-1: rgba(62, 193, 255, 0.35);
+  --blob-2: rgba(114, 120, 255, 0.22);
+  --blob-3: rgba(61, 220, 200, 0.2);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1621;
+    --bg-2: #0b121b;
+    --header: rgba(23, 33, 43, 0.72);
+    --card: #17212b;
+    --card-glass: rgba(23, 33, 43, 0.78);
+    --soft: #1e2a36;
+    --soft-2: #253341;
+    --text: #eef3f8;
+    --muted: #8396a8;
+    --border: rgba(255, 255, 255, 0.07);
+    --accent: #3fb3f5;
+    --accent-2: #2a9fe0;
+    --accent-3: #7fd4ff;
+    --accent-text: #ffffff;
+    --accent-soft: rgba(63, 179, 245, 0.14);
+    --grad: linear-gradient(135deg, #4cc6ff 0%, #2ea6ff 45%, #1c7fd0 100%);
+    --grad-soft: linear-gradient(135deg, rgba(76, 198, 255, 0.14), rgba(28, 127, 208, 0.06));
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow: 0 8px 28px -10px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.25);
+    --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.75);
+    --glow: 0 8px 26px -6px rgba(46, 166, 255, 0.55);
+    --blob-1: rgba(46, 166, 255, 0.22);
+    --blob-2: rgba(110, 90, 255, 0.16);
+    --blob-3: rgba(40, 200, 180, 0.12);
+    color-scheme: dark;
+  }
+}
+
+/* Telegram Mini App: mavzu ranglari Telegram'dan olinadi */
+html.tg {
+  --bg: var(--tg-theme-secondary-bg-color, #eef3f8);
+  --header: color-mix(in srgb, var(--tg-theme-header-bg-color, var(--tg-theme-bg-color, #fff)) 80%, transparent);
+  --card: var(--tg-theme-section-bg-color, var(--tg-theme-bg-color, #ffffff));
+  --card-glass: color-mix(in srgb, var(--tg-theme-section-bg-color, var(--tg-theme-bg-color, #fff)) 85%, transparent);
+  --soft: color-mix(in srgb, var(--tg-theme-hint-color, #888) 10%, var(--card));
+  --soft-2: color-mix(in srgb, var(--tg-theme-hint-color, #888) 16%, var(--card));
+  --text: var(--tg-theme-text-color, #0f1b26);
+  --muted: var(--tg-theme-hint-color, #6b7c8c);
+  --border: color-mix(in srgb, var(--tg-theme-hint-color, #888) 18%, transparent);
+  --accent: var(--tg-theme-button-color, #2aabee);
+  --accent-2: color-mix(in srgb, var(--tg-theme-button-color, #2aabee) 80%, #000);
+  --accent-text: var(--tg-theme-button-text-color, #ffffff);
+  --accent-soft: color-mix(in srgb, var(--tg-theme-button-color, #2aabee) 14%, transparent);
+  --grad: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--tg-theme-button-color, #2aabee) 75%, #fff) 0%,
+    var(--tg-theme-button-color, #2aabee) 50%,
+    color-mix(in srgb, var(--tg-theme-button-color, #2aabee) 80%, #000) 100%
+  );
+  --danger: var(--tg-theme-destructive-text-color, #e5484d);
+}
+
+/* ---------------- Asos ---------------- */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+#app {
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+}
+
+/* Harakatlanuvchi fon (motion graphic) */
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(120% 80% at 50% -10%, var(--bg) 0%, var(--bg-2) 100%);
+}
+.bg-scene .blob {
+  position: absolute;
+  width: 55vmax;
+  height: 55vmax;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.9;
+  will-change: transform;
+}
+.bg-scene .b1 {
+  background: var(--blob-1);
+  top: -25vmax;
+  left: -15vmax;
+  animation: drift1 26s var(--ease) infinite alternate;
+}
+.bg-scene .b2 {
+  background: var(--blob-2);
+  top: 10vmax;
+  right: -25vmax;
+  animation: drift2 32s var(--ease) infinite alternate;
+}
+.bg-scene .b3 {
+  background: var(--blob-3);
+  bottom: -30vmax;
+  left: 15vmax;
+  animation: drift3 38s var(--ease) infinite alternate;
+}
+.bg-scene .grid {
+  position: absolute;
+  inset: -2px;
+  background-image: linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 50% at 50% 0%, #000 0%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 50% at 50% 0%, #000 0%, transparent 75%);
+  opacity: 0.7;
+}
+@keyframes drift1 {
+  to {
+    transform: translate(12vmax, 8vmax) scale(1.15);
+  }
+}
+@keyframes drift2 {
+  to {
+    transform: translate(-14vmax, 10vmax) scale(0.9);
+  }
+}
+@keyframes drift3 {
+  to {
+    transform: translate(10vmax, -12vmax) scale(1.1);
+  }
+}
+
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 14px 40px;
+}
+
+/* ---------------- Kartalar ---------------- */
+.card {
+  background: var(--card-glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+
+/* ---------------- Boshqaruv elementlari ---------------- */
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: var(--text);
+}
+button {
+  position: relative;
+  background: var(--soft);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 9px 14px;
+  cursor: pointer;
+  font-weight: 500;
+  touch-action: manipulation;
+  transition: transform 0.25s var(--spring), background 0.2s, box-shadow 0.25s var(--ease), border-color 0.2s,
+    opacity 0.2s, color 0.2s;
+  overflow: hidden;
+}
+button:hover:not(:disabled) {
+  background: var(--soft-2);
+  transform: translateY(-1px);
+}
+button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+button.primary {
+  background: var(--grad);
+  background-size: 160% 160%;
+  background-position: 0% 50%;
+  color: var(--accent-text);
+  font-weight: 600;
+  box-shadow: var(--glow);
+}
+button.primary:hover:not(:disabled) {
+  background: var(--grad);
+  background-size: 160% 160%;
+  background-position: 100% 50%;
+  box-shadow: 0 12px 30px -8px rgba(42, 171, 238, 0.65);
+}
+/* Yaltirash effekti */
+button.primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease);
+}
+button.primary:hover:not(:disabled)::after {
+  transform: translateX(120%);
+}
+button.ghost {
+  background: transparent;
+  color: var(--accent);
+}
+button.ghost:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+
+input,
+select,
+textarea {
+  background: var(--soft);
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  padding: 10px 12px;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.25s var(--ease);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--card);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238396a8' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  cursor: pointer;
+}
+textarea {
+  width: 100%;
+  resize: vertical;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+.muted {
+  color: var(--muted);
+}
+.grad-text {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.error {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--danger) 25%, transparent);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 4px 0;
+  animation: shake 0.45s var(--ease);
+}
+
+/* Klass belgisi (★ ?! ?? …) */
+.cls-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 24px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 12px;
+  padding: 0 7px;
+  box-shadow: 0 3px 10px -3px currentColor;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------------- Umumiy animatsiyalar ---------------- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: 200% 0;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.fade-up {
+  animation: fadeUp 0.6s var(--ease) both;
+}
+
+/* Vue o'tishlari */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(18px) scale(0.99);
+}
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.99);
+}
+.swap-enter-active,
+.swap-leave-active {
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+}
+.swap-enter-from {
+  opacity: 0;
+  transform: translateX(14px);
+}
+.swap-leave-to {
+  opacity: 0;
+  transform: translateX(-14px);
+}
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* ---------------- Taxta (Telegram ko'k mavzusi) ---------------- */
+.cm-chessboard.blue .board .square.white {
+  fill: #e8f1f9;
+}
+.cm-chessboard.blue .board .square.black {
+  fill: #8fb5d6;
+}
+.cm-chessboard.blue.border-type-none .board .border {
+  fill: #8fb5d6;
+  stroke-width: 0;
+}
+.cm-chessboard.blue .coordinates .coordinate {
+  font-weight: 600;
+}
+.cm-chessboard.blue .coordinates .coordinate.black {
+  fill: #e8f1f9;
+}
+.cm-chessboard.blue .coordinates .coordinate.white {
+  fill: #6f97bb;
+}
+@media (prefers-color-scheme: dark) {
+  .cm-chessboard.blue .board .square.white {
+    fill: #c9dbec;
+  }
+  .cm-chessboard.blue .board .square.black {
+    fill: #5d87ad;
+  }
+  .cm-chessboard.blue .coordinates .coordinate.black {
+    fill: #c9dbec;
+  }
+  .cm-chessboard.blue .coordinates .coordinate.white {
+    fill: #5d87ad;
+  }
+}
+.cm-chessboard .pieces-layer .piece {
+  filter: drop-shadow(0 1.5px 1px rgba(0, 0, 0, 0.25));
+}
+.cm-chessboard .markers .marker.marker-last {
+  fill: #ffd84a;
+  opacity: 0.55;
+}
+.cm-chessboard .markers .marker.marker-hint {
+  stroke: #2aabee;
+  stroke-width: 5px;
+  opacity: 0.95;
+  animation: hintPulse 1.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes hintPulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+.cm-chessboard .arrow-success .arrow-head {
+  fill: #31b545;
+}
+.cm-chessboard .arrow-success .arrow-line {
+  stroke: #31b545;
+  opacity: 0.85;
+}
+.cm-chessboard .arrows .arrow {
+  animation: arrowIn 0.45s var(--ease) both;
+}
+@keyframes arrowIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Harakatni kamaytirish sozlamasi */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------- Bo'lim sahifalari ---------------- */
+.view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.page-head h1 {
+  font-size: 28px;
+  margin: 0;
+  letter-spacing: -0.6px;
+  font-weight: 800;
+}
+.page-head p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.ph-ic {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+@media (max-width: 899px) {
+  /* Telefonda sarlavha yuqori panelda ko'rinadi */
+  .page-head h1 {
+    display: none;
+  }
+  .ph-ic {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+    border-radius: 13px;
+  }
+}
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 28px 18px;
+}
+.empty p {
+  margin: 0;
+  max-width: 420px;
+  line-height: 1.5;
+}
+.empty-ic {
+  font-size: 44px;
+  animation: floaty 3s ease-in-out infinite;
+}
+.skel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.skel {
+  height: 74px;
+  border-radius: var(--r);
+  background: linear-gradient(90deg, var(--soft) 0%, var(--soft-2) 50%, var(--soft) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite, fadeUp 0.5s var(--ease) both;
+}
+.spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  animation: spin 0.7s linear infinite;
+}
+
+/* Qo'shimcha strelka ranglari (maslahat bo'limi) */
+.cm-chessboard .arrow-info .arrow-head {
+  fill: #2aabee;
+}
+.cm-chessboard .arrow-info .arrow-line {
+  stroke: #2aabee;
+  opacity: 0.75;
+}
+.cm-chessboard .arrow-secondary .arrow-head {
+  fill: #a78bfa;
+}
+.cm-chessboard .arrow-secondary .arrow-line {
+  stroke: #a78bfa;
+  opacity: 0.7;
+}
+.cm-chessboard .arrow-danger .arrow-head {
+  fill: #e5484d;
+}
+.cm-chessboard .arrow-danger .arrow-line {
+  stroke: #e5484d;
+  opacity: 0.6;
+}

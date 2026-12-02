@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Android imzo kalitlari (hech qachon Git'ga qo'shmang)
+*.jks
+*.keystore
+android-signing/

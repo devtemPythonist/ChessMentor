@@ -1,0 +1,40 @@
+[Event "Opera o'yini"]
+[Date "1858.11.02"]
+[White "Morphy"]
+[Black "Duke Karl / Count Isouard"]
+[Result "1-0"]
+
+1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8. Nc3 c6 9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. Rd8# 1-0
+
+[Event "Legal mati"]
+[Date "2026.11.20"]
+[White "ali"]
+[Black "vali"]
+[Result "1-0"]
+
+1. e4 e5 2. Nf3 d6 3. Bc4 Bg4 4. Nc3 g6 5. Nxe5 Bxd1 6. Bxf7+ Ke7 7. Nd5# 1-0
+
+[Event "Qo'pol xatolar"]
+[Date "2026.11.25"]
+[White "vali"]
+[Black "sardor"]
+[Result "0-1"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 4. Nxe5 Qg5 5. Nxf7 Qxg2 6. Rf1 Qxe4+ 7. Be2 Nf3# 0-1
+
+[Event "Italyancha"]
+[Date "2026.11.28"]
+[White "sardor"]
+[Black "botir"]
+[Result "1/2-1/2"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O O-O 7. Re1 a6 8. a4 Ba7 9. h3 h6 10. Nbd2 Re8 11. Nf1 Be6 12. Bxe6 Rxe6 13. Ng3 d5 14. exd5 Nxd5 15. Nxe5 Nxe5 16. Rxe5 Rxe5 17. Qf3 c6 18. Bf4 Re8 19. Re1 Rxe1+ 20. Kh2 1/2-1/2
+
+[Event "Tasodifiy yurishlar"]
+[Date "2026.12.01"]
+[White "random_oq"]
+[Black "random_qora"]
+[Result "*"]
+
+1. e4 e6 2. Qf3 Qh4 3. Bd3 Be7 4. Ne2 Qh3 5. c3 Qg3 6. Qxf7+ Kxf7 7. Nxg3 Na6 8. Bc4 Ke8 9. Rf1 Ba3 10. Nh5 Nb8 11. Bd3 Bc5 12. Ng3 b6 13. c4 Ne7 14. Nc3 Bxf2+ 15. Ke2 Kf7 16. e5 Nf5 17. h3 d5 18. Nb1 Bd4 19. Rd1 g5 20. Be4 Nc6 21. Kd3 dxe4+ 22. Kc2 Nb4+ 23. Kb3 Nd3 24. Nxe4 Rd8 25. h4 a6 26. h5 Nb4 27. Na3 Ke7 28. Nxg5 Bd7 29. Rh1 Bxb2 30. Nb5 Bc6 *
+

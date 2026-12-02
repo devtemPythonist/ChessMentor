@@ -1,0 +1,31 @@
+{
+  "name": "chessmentor",
+  "version": "1.0.0",
+  "description": "ChessMentor — shaxmat ustozingiz",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:analyze": "node scripts/test-analyze.mjs",
+    "build:puzzles": "node scripts/build-puzzles.mjs",
+    "android:sync": "vite build && cap sync android",
+    "android:open": "cap open android"
+  },
+  "license": "GPL-3.0",
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.3",
+    "chess.js": "^1.4.0",
+    "cm-chessboard": "^8.15.8",
+    "stockfish": "^19.0.1",
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "vite": "^8.4.0"
+  },
+  "private": true,
+  "type": "module"
+}

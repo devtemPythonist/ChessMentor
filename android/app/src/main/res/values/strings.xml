@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ChessMentor</string>
+    <string name="title_activity_main">ChessMentor</string>
+    <string name="package_name">uz.chessmentor.app</string>
+    <string name="custom_url_scheme">uz.chessmentor.app</string>
+</resources>
