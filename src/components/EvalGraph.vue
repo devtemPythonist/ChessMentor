@@ -182,4 +182,9 @@ function onMove(e) {
   box-shadow: 0 0 0 4px rgba(255, 216, 74, 0.3), 0 0 14px rgba(255, 216, 74, 0.8);
   transition: left 0.35s var(--ease), top 0.35s var(--ease);
 }
+@media (max-width: 899px) {
+  .graph {
+    height: 60px;
+  }
+}
 </style>

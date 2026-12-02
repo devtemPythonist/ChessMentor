@@ -495,8 +495,8 @@ const pvPairs = computed(() => {
         <div class="toolbar">
           <div class="mode">
             <span class="m-pill" :style="{ transform: state.mode === 'free' ? 'translateX(100%)' : 'none' }"></span>
-            <button :class="{ on: state.mode === 'legal' }" @click="setMode('legal')">♟ Qoida bo'yicha</button>
-            <button :class="{ on: state.mode === 'free' }" @click="setMode('free')">✋ Erkin joylash</button>
+            <button :class="{ on: state.mode === 'legal' }" @click="setMode('legal')">♟ Qoida<span class="lg"> bo'yicha</span></button>
+            <button :class="{ on: state.mode === 'free' }" @click="setMode('free')">✋ Erkin<span class="lg"> joylash</span></button>
           </div>
           <div class="acts">
             <button title="Orqaga qaytarish" :disabled="!state.undo.length" @click="undo"><Icon name="undo" :size="18" /></button>
@@ -587,7 +587,7 @@ const pvPairs = computed(() => {
           </div>
           <textarea
             v-model="state.pasteText"
-            rows="3"
+            rows="2"
             spellcheck="false"
             placeholder="1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 ...  (yoki FEN)"
             @keydown.enter.ctrl.prevent="applyPaste"
@@ -597,7 +597,7 @@ const pvPairs = computed(() => {
             <Icon name="play" :size="16" /> Doskaga qo'yish
           </button>
           <p v-if="pasteError" class="perr">{{ pasteError }}</p>
-          <p v-else-if="pasteInfo" class="pok">✓ {{ pasteInfo }} Pastda keyingi yurish maslahati.</p>
+          <p v-else-if="pasteInfo" class="pok">✓ {{ pasteInfo }}</p>
         </section>
 
         <section class="card advice fade-up" style="animation-delay: 0.1s">
@@ -1339,6 +1339,88 @@ const pvPairs = computed(() => {
   .palette,
   .fen {
     margin-left: 0;
+  }
+  /* Telefon: ixcham — maslahat taxtadan keyin darhol, ortiqcha matnsiz */
+  .cols,
+  .left,
+  .right {
+    gap: 8px;
+  }
+  .advice {
+    order: -1;
+  }
+  .fen,
+  .legend,
+  .evalw,
+  .line .muted.small,
+  .palette > p,
+  .lg {
+    display: none;
+  }
+  .turn-toggle {
+    padding: 3px;
+    border-radius: 12px;
+  }
+  .tt-pill {
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    border-radius: 9px;
+  }
+  .turn-toggle button {
+    padding: 7px;
+    font-size: 13px;
+  }
+  .toolbar {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .mode {
+    min-width: 0;
+    padding: 3px;
+    border-radius: 12px;
+  }
+  .m-pill {
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    border-radius: 9px;
+  }
+  .mode button {
+    padding: 7px 2px;
+    font-size: 12.5px;
+  }
+  .acts {
+    padding: 3px;
+    gap: 2px;
+    border-radius: 12px;
+  }
+  .acts button {
+    width: 32px;
+    padding: 6px 0;
+  }
+  .paste textarea {
+    min-height: 0;
+    height: 58px;
+  }
+  .who {
+    display: none;
+  }
+  .adv-head {
+    justify-content: flex-end;
+  }
+  .bestbox {
+    padding: 10px 12px;
+    border-radius: 13px;
+  }
+  .bm-san {
+    font-size: 26px;
+  }
+  .reasons li {
+    font-size: 13px;
+    line-height: 1.35;
   }
 }
 </style>

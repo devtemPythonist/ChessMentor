@@ -27,13 +27,15 @@ const shownStars = useCountUp(() => totalStars.value)
 
 // Har bir olam uchun darajalar va ularning xaritadagi o'rni (ilon izi)
 const STEP = 104
+// Xarita pastdan tepaga o'sadi: 1-daraja pastda, keyingilari yuqorida.
 const worlds = computed(() =>
-  WORLDS.map((w) => {
-    const levels = LEVELS.filter((l) => l.worldId === w.id).map((l, i) => ({
+  WORLDS.map((w, wi) => {
+    const list = LEVELS.filter((l) => l.worldId === w.id)
+    const levels = list.map((l, i) => ({
       ...l,
       no: l.index + 1,
       x: 50 + Math.sin(i * 0.95) * 30,
-      y: 56 + i * STEP,
+      y: 56 + (list.length - 1 - i) * STEP,
       stars: starsOf(l.id),
       unlocked: isUnlocked(l.index),
       current: l.index === currentIndex.value && starsOf(l.id) === 0,
@@ -41,6 +43,7 @@ const worlds = computed(() =>
     const stars = levels.reduce((a, l) => a + l.stars, 0)
     return {
       ...w,
+      num: wi + 1,
       style: WORLD_STYLE[w.id],
       levels,
       stars,
@@ -49,7 +52,7 @@ const worlds = computed(() =>
       unlocked: levels[0].unlocked,
       height: 56 + (levels.length - 1) * STEP + 70,
     }
-  })
+  }).reverse()
 )
 
 // Tugunlarni bog'lovchi silliq yo'l (SVG, foizlarda)
@@ -85,12 +88,12 @@ function nextLevel() {
   state.active = n < LEVELS.length && isUnlocked(n) ? n : null
   if (state.active == null) scrollToCurrent()
 }
-async function scrollToCurrent() {
+async function scrollToCurrent(smooth = true) {
   await nextTick()
   setTimeout(() => {
     const el = mapEl.value?.querySelector('.node.current') || mapEl.value?.querySelector('.node.open:last-of-type')
-    el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-  }, 350)
+    el?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' })
+  }, smooth ? 350 : 60)
 }
 // Android "Orqaga" tugmasi: avval darajadan xaritaga qaytamiz
 function onBack(e) {
@@ -100,7 +103,7 @@ function onBack(e) {
   }
 }
 onMounted(() => {
-  if (state.active == null) scrollToCurrent()
+  if (state.active == null) scrollToCurrent(false)
   window.addEventListener('cm-back', onBack)
 })
 onBeforeUnmount(() => window.removeEventListener('cm-back', onBack))
@@ -160,7 +163,7 @@ const activeLevel = computed(() => (state.active == null ? null : LEVELS[state.a
           <div class="w-banner" :style="{ background: w.style.grad }">
             <span class="w-emoji">{{ w.style.emoji }}</span>
             <div class="w-txt">
-              <small>{{ wi + 1 }}-olam</small>
+              <small>{{ w.num }}-olam</small>
               <b>{{ w.name }}</b>
               <span>reyting {{ w.range[0] }}–{{ w.range[1] }}</span>
             </div>
@@ -288,6 +291,8 @@ const activeLevel = computed(() => (state.active == null ? null : LEVELS[state.a
 /* Olam */
 .world {
   position: relative;
+  display: flex;
+  flex-direction: column-reverse; /* olam sarlavhasi pastda — yo'l undan boshlanadi */
   border-radius: var(--r-lg);
   background: var(--card-glass);
   border: 1px solid var(--border);
@@ -530,5 +535,97 @@ const activeLevel = computed(() => (state.active == null ? null : LEVELS[state.a
 .credit {
   text-align: center;
   margin: 0;
+}
+
+/* Telefon: ixcham */
+@media (max-width: 899px) {
+  .map-page {
+    gap: 10px;
+  }
+  .summary {
+    gap: 10px;
+    flex-wrap: nowrap;
+    padding: 9px 10px;
+  }
+  .big-star {
+    font-size: 26px;
+  }
+  .sum-star {
+    gap: 6px;
+  }
+  .sum-star b {
+    font-size: 18px;
+  }
+  .sum-star div > span {
+    display: none;
+  }
+  .sum-info {
+    min-width: 0;
+    gap: 3px;
+  }
+  .rank {
+    font-size: 13px;
+  }
+  .sum-info .small {
+    font-size: 11px;
+  }
+  .sbar {
+    height: 6px;
+  }
+  .go {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .w-banner {
+    padding: 9px 12px;
+    gap: 10px;
+  }
+  .w-emoji {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+    border-radius: 11px;
+  }
+  .w-txt small {
+    font-size: 10px;
+  }
+  .w-txt b {
+    font-size: 15px;
+  }
+  .w-txt span {
+    font-size: 11px;
+  }
+  .w-prog {
+    min-width: 70px;
+    font-size: 12px;
+  }
+  .w-prog .wbar {
+    width: 70px;
+    height: 6px;
+  }
+  .disc {
+    width: 54px;
+    height: 54px;
+    font-size: 22px;
+  }
+  .no {
+    min-width: 21px;
+    height: 21px;
+    font-size: 11px;
+  }
+  .lbl {
+    margin-top: 4px;
+    font-size: 11px;
+    padding: 1px 6px;
+  }
+  .st {
+    font-size: 13px;
+  }
+  .pawn {
+    top: -34px;
+    font-size: 26px;
+  }
 }
 </style>

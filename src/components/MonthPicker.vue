@@ -248,6 +248,24 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDoc))
     left: 0;
     right: 0;
   }
+  .nav,
+  .field {
+    height: 40px;
+    border-radius: 11px;
+  }
+  .nav {
+    width: 36px;
+  }
+  .field input {
+    font-size: 14px;
+  }
+  .opts {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .opt {
+    padding: 7px 2px;
+    font-size: 12.5px;
+  }
 }
 .drop-enter-active,
 .drop-leave-active {

@@ -55,7 +55,7 @@ const inTelegram = computed(() => document.documentElement.classList.contains('t
         <span class="field-ic"><Icon name="user" :size="18" /></span>
         <input v-model="store.settings.username" placeholder="masalan: hikaru" autocomplete="off" autocapitalize="off" spellcheck="false" />
       </div>
-      <p class="muted small">O'yinlarda qaysi tomonda o'ynaganingizni va mashqlarni aniqlash uchun ishlatiladi.</p>
+      <p class="muted small hint">O'yinlarda qaysi tomonda o'ynaganingizni va mashqlarni aniqlash uchun ishlatiladi.</p>
     </section>
 
     <section class="card group fade-up" style="animation-delay: 0.15s">
@@ -77,7 +77,7 @@ const inTelegram = computed(() => document.documentElement.classList.contains('t
           </div>
         </div>
       </Transition>
-      <p class="muted small">Hamma ma'lumotlar faqat shu qurilmada saqlanadi.</p>
+      <p class="muted small hint">Hamma ma'lumotlar faqat shu qurilmada saqlanadi.</p>
     </section>
 
     <section class="card group about fade-up" style="animation-delay: 0.2s">
@@ -223,5 +223,30 @@ const inTelegram = computed(() => document.documentElement.classList.contains('t
 .lic {
   margin: 0;
   padding-left: 18px;
+}
+/* Telefon: ixcham */
+@media (max-width: 899px) {
+  .group {
+    padding: 11px 12px;
+    gap: 8px;
+  }
+  .group h2 {
+    font-size: 14px;
+  }
+  .depth {
+    padding: 8px 4px;
+  }
+  .depth b {
+    font-size: 13.5px;
+  }
+  .field input {
+    font-size: 15px;
+  }
+  .hint {
+    display: none;
+  }
+  .row {
+    padding: 5px 0;
+  }
 }
 </style>

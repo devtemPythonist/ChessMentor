@@ -18,7 +18,7 @@ const MENU = [
   {
     key: 'review',
     icon: 'bulb',
-    title: 'Keyingi yurish maslahati',
+    title: 'Keyingi yurish',
     desc: "Pozitsiyani tuzing — eng yaxshi yurishni izoh bilan ko'rsatamiz",
     grad: 'linear-gradient(135deg, #4cc6ff, #1b8fd1)',
   },
@@ -196,6 +196,82 @@ h1 {
   display: grid;
   grid-template-columns: 1fr;
   gap: 10px;
+}
+/* Telefon: ixcham 2 ustunli menyu */
+@media (max-width: 639px) {
+  .home {
+    gap: 10px;
+  }
+  h1 {
+    font-size: 21px;
+    letter-spacing: -0.4px;
+  }
+  .hi {
+    font-size: 13px;
+  }
+  .stats {
+    gap: 6px;
+  }
+  .stat {
+    padding: 8px 6px;
+    align-items: center;
+    text-align: center;
+  }
+  .sv {
+    font-size: 17px;
+  }
+  .sv small {
+    font-size: 11px;
+  }
+  .sl {
+    font-size: 10.5px;
+  }
+  .menu {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .tile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 11px;
+    border-radius: 14px;
+  }
+  .t-chesscom {
+    grid-column: span 2;
+    flex-direction: row;
+    align-items: center;
+  }
+  .tile-ic {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 11px;
+  }
+  .tile-txt b {
+    font-size: 14px;
+  }
+  .tile-txt span,
+  .tile-go {
+    display: none;
+  }
+  .tile-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 11px;
+    height: 20px;
+  }
+  .t-chesscom .tile-badge {
+    position: static;
+  }
+  .rhead h2 {
+    font-size: 15px;
+  }
+  .rrow {
+    padding: 8px 10px;
+    border-radius: 12px;
+  }
 }
 @media (min-width: 640px) {
   .menu {

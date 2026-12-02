@@ -1067,4 +1067,10 @@ sup {
     font-size: 12px;
   }
 }
+/* Telefon: ixcham — "Orqaga" yuqori panelda bor */
+@media (max-width: 899px) {
+  .gv-top {
+    display: none;
+  }
+}
 </style>

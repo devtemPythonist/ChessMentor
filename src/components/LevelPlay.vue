@@ -266,7 +266,7 @@ onBeforeUnmount(clearTimers)
                 <button :disabled="status === 'opp'" @click="showSolution">👁 Yechim</button>
               </template>
             </div>
-            <p class="muted small">
+            <p class="muted small rule">
               Maslahat yoki xato yulduzni kamaytiradi. Xatosiz yechsangiz — ⭐⭐⭐
             </p>
           </template>
@@ -534,6 +534,11 @@ onBeforeUnmount(clearTimers)
   100% {
     transform: translate(var(--x), calc(var(--y) + 50px)) rotate(calc(var(--r) + 360deg)) scale(1);
     opacity: 0;
+  }
+}
+@media (max-width: 899px) {
+  .rule {
+    display: none;
   }
 }
 </style>

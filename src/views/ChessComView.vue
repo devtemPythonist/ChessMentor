@@ -507,12 +507,101 @@ function wl(d) {
   opacity: 0.45;
   pointer-events: none;
 }
-@media (max-width: 420px) {
+/* ---------- Telefon: ixcham ---------- */
+@media (max-width: 899px) {
+  .view {
+    gap: 10px;
+  }
   .hero-card {
-    padding: 16px;
+    padding: 10px;
+    gap: 8px;
+    border-radius: 16px;
+  }
+  .hc-head,
+  .big-knight {
+    display: none;
+  }
+  .hc-form {
+    padding: 4px;
+    gap: 6px;
+    border-radius: 14px;
+  }
+  .hc-field {
+    padding: 0 10px;
+    border-radius: 11px;
+  }
+  .hc-field input {
+    height: 40px;
+    font-size: 15px;
   }
   .hc-btn {
-    min-width: 92px;
+    height: 40px;
+    min-width: 0;
+    padding: 0 14px;
+    border-radius: 11px;
+    font-size: 14px;
+  }
+  .rl {
+    display: none;
+  }
+  .recent {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .ru {
+    padding: 3px 9px;
+    font-size: 12px;
+    flex: 0 0 auto;
+  }
+  .profile {
+    gap: 10px;
+    padding: 10px;
+  }
+  .pf-top {
+    gap: 10px;
+  }
+  .pf-ava {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+    border-radius: 12px;
+  }
+  .pf-ava.ph {
+    font-size: 18px;
+  }
+  .pf-name b {
+    font-size: 15px;
+  }
+  .pf-name span {
+    font-size: 12px;
+  }
+  .pf-link {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+  .rates {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .rate {
+    padding: 6px 4px 7px;
+    border-radius: 11px;
+    align-items: center;
+    text-align: center;
+  }
+  .rate::after,
+  .r-best,
+  .r-bar {
+    display: none;
+  }
+  .r-top {
+    font-size: 10.5px;
+    gap: 3px;
+  }
+  .r-val {
+    font-size: 18px;
   }
 }
 </style>

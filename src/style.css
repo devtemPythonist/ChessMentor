@@ -482,6 +482,20 @@ a:hover {
   fill: #ffd84a;
   opacity: 0.55;
 }
+/* Tanlangan dona va yurish nuqtalari (chess.com uslubi) */
+.cm-chessboard .markers .marker.marker-sel {
+  fill: #ffd84a;
+  opacity: 0.6;
+}
+.cm-chessboard .markers .marker.marker-move {
+  fill: #0f2a44;
+  opacity: 0.28;
+}
+.cm-chessboard .markers .marker.marker-capture {
+  stroke: #0f2a44;
+  stroke-width: 4px;
+  opacity: 0.28;
+}
 .cm-chessboard .markers .marker.marker-hint {
   stroke: #2aabee;
   stroke-width: 5px;
@@ -558,15 +572,45 @@ a:hover {
   box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 @media (max-width: 899px) {
-  /* Telefonda sarlavha yuqori panelda ko'rinadi */
-  .page-head h1 {
+  /* Telefon: ixcham ko'rinish. Sarlavha yuqori panelda, tavsiflar shart emas. */
+  :root {
+    --r-sm: 9px;
+    --r: 13px;
+    --r-lg: 16px;
+  }
+  html,
+  body {
+    font-size: 14px;
+  }
+  .page-head {
     display: none;
   }
-  .ph-ic {
-    width: 40px;
-    height: 40px;
-    flex-basis: 40px;
-    border-radius: 13px;
+  .view {
+    gap: 10px;
+  }
+  .card {
+    padding: 11px;
+  }
+  button {
+    padding: 8px 12px;
+  }
+  input,
+  select {
+    padding: 9px 11px;
+  }
+  .error {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  .empty {
+    padding: 18px 12px;
+    gap: 6px;
+  }
+  .empty-ic {
+    font-size: 34px;
+  }
+  .skel {
+    height: 56px;
   }
 }
 .empty {

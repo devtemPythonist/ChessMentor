@@ -160,7 +160,7 @@ if (isNative) {
         @click="go(n.key)"
       >
         <span class="tab-ic">
-          <Icon :name="n.icon" :size="22" />
+          <Icon :name="n.icon" :size="20" />
           <span v-if="n.key === 'tasks'" class="nbadge dot lvl">{{ levelBadge }}</span>
         </span>
         <span class="tab-lb">{{ n.short }}</span>
@@ -371,6 +371,56 @@ if (isNative) {
   padding: 0 4px;
   border: 2px solid var(--card);
   box-sizing: content-box;
+}
+
+/* ---------- Telefon: ixcham panel ---------- */
+@media (max-width: 899px) {
+  .top {
+    gap: 8px;
+    padding: calc(6px + env(safe-area-inset-top)) 10px 6px;
+    background: var(--card);
+  }
+  .top-title {
+    font-size: 16px;
+  }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  .logo-mark.sm {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    font-size: 18px;
+  }
+  .content {
+    padding: 10px 10px calc(70px + env(safe-area-inset-bottom));
+  }
+  .tabbar {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
+    border-radius: 0;
+    border-width: 1px 0 0;
+    background: var(--card);
+    box-shadow: 0 -6px 20px -12px rgba(0, 0, 0, 0.35);
+  }
+  .tab-pill {
+    top: 4px;
+    bottom: calc(4px + env(safe-area-inset-bottom));
+    left: 6px;
+    width: calc((100% - 12px) / 5);
+    border-radius: 12px;
+  }
+  .tab {
+    padding: 5px 2px 4px;
+    border-radius: 12px;
+  }
+  .tab-lb {
+    font-size: 10px;
+  }
 }
 
 @media (min-width: 900px) {

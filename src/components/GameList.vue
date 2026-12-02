@@ -12,15 +12,14 @@ const limit = ref(PAGE)
 const FILTERS = [
   { key: 'all', label: 'Hammasi', color: 'var(--grad)' },
   { key: 'win', label: "G'alaba", color: 'linear-gradient(135deg, #7ed957, #2f9a44)' },
-  { key: 'loss', label: "Mag'lubiyat", color: 'linear-gradient(135deg, #ff8a8a, #e0405a)' },
   { key: 'draw', label: 'Durang', color: 'linear-gradient(135deg, #b4c2cf, #6f8396)' },
+  { key: 'loss', label: "Mag'lubiyat", color: 'linear-gradient(135deg, #ff8a8a, #e0405a)' },
 ]
 const counts = computed(() => {
   const c = { all: props.games.length, win: 0, loss: 0, draw: 0 }
   for (const g of props.games) if (g.outcome) c[g.outcome]++
   return c
 })
-const fIdx = computed(() => FILTERS.findIndex((f) => f.key === filter.value))
 const filtered = computed(() => (filter.value === 'all' ? props.games : props.games.filter((g) => g.outcome === filter.value)))
 const shown = computed(() => filtered.value.slice(0, limit.value))
 watch([filter, () => props.games], () => (limit.value = PAGE))
@@ -29,12 +28,9 @@ const winRate = computed(() => {
   const n = counts.value.win + counts.value.loss + counts.value.draw
   return n ? Math.round((counts.value.win / n) * 100) : null
 })
-// Donut diagramma uchun
-const donut = computed(() => {
+const pct = computed(() => {
   const n = counts.value.win + counts.value.loss + counts.value.draw || 1
-  const w = (counts.value.win / n) * 100
-  const d = (counts.value.draw / n) * 100
-  return `conic-gradient(#3ea34a 0 ${w}%, #a3b2c0 ${w}% ${w + d}%, #e0405a ${w + d}% 100%)`
+  return { win: (counts.value.win / n) * 100, draw: (counts.value.draw / n) * 100, loss: (counts.value.loss / n) * 100 }
 })
 
 const TIME_UZ = { bullet: 'Bullet', blitz: 'Blits', rapid: 'Rapid', daily: 'Kunlik', classical: 'Klassik' }
@@ -67,24 +63,27 @@ function hue(name) {
 
 <template>
   <section class="gc">
-    <!-- Oy statistikasi -->
-    <div v-if="winRate != null" class="stats">
-      <div class="donut" :style="{ background: donut }">
-        <span><b>{{ winRate }}%</b><small>g'alaba</small></span>
-      </div>
-      <div class="st-items">
-        <div class="st w"><b>{{ counts.win }}</b><span>g'alaba</span></div>
-        <div class="st d"><b>{{ counts.draw }}</b><span>durang</span></div>
-        <div class="st l"><b>{{ counts.loss }}</b><span>mag'lubiyat</span></div>
-      </div>
-    </div>
-
-    <!-- Filtrlar -->
-    <div class="chips">
-      <span class="chip-pill" :style="{ transform: `translateX(${fIdx * 100}%)`, background: FILTERS[fIdx].color }"></span>
-      <button v-for="f in FILTERS" :key="f.key" class="chip" :class="{ on: filter === f.key }" @click="filter = f.key">
-        {{ f.label }} <span class="cnt">{{ counts[f.key] }}</span>
+    <!-- Statistika = filtr tugmalari -->
+    <div class="seg" role="tablist">
+      <button
+        v-for="f in FILTERS"
+        :key="f.key"
+        class="sg"
+        :class="[f.key, { on: filter === f.key }]"
+        :style="filter === f.key ? { background: f.color } : null"
+        role="tab"
+        :aria-selected="filter === f.key"
+        @click="filter = f.key"
+      >
+        <b>{{ counts[f.key] }}</b>
+        <span>{{ f.label }}</span>
       </button>
+    </div>
+    <div v-if="winRate != null" class="wbar" :title="winRate + '% g\'alaba'">
+      <i class="w" :style="{ width: pct.win + '%' }"></i>
+      <i class="d" :style="{ width: pct.draw + '%' }"></i>
+      <i class="l" :style="{ width: pct.loss + '%' }"></i>
+      <em>{{ winRate }}% g'alaba</em>
     </div>
 
     <p v-if="!shown.length" class="muted empty">Bu filtrda o'yin yo'q.</p>
@@ -93,6 +92,10 @@ function hue(name) {
       <li v-for="(g, i) in shown" :key="g.id" :style="{ '--i': i % PAGE }">
         <button class="row" :class="g.outcome || 'none'" @click="emit('open', g)">
           <span class="stripe" aria-hidden="true"></span>
+          <span class="badge">
+            <span class="b-ic">{{ OUT_IC[g.outcome] || '♟' }}</span>
+            <span class="b-tx">{{ OUT_UZ[g.outcome] || '—' }}</span>
+          </span>
           <span
             class="ava"
             :style="{ background: `linear-gradient(135deg, hsl(${hue(opponent(g).name)} 80% 68%), hsl(${(hue(opponent(g).name) + 50) % 360} 70% 48%))` }"
@@ -105,7 +108,7 @@ function hue(name) {
               <b>{{ g.myColor ? opponent(g).name : `${g.white.name} — ${g.black.name}` }}</b>
               <span v-if="g.myColor && opponent(g).rating" class="rt">{{ opponent(g).rating }}</span>
             </span>
-            <span class="op">{{ g.opening || "Debyut nomi yo'q" }}</span>
+            <span v-if="g.opening" class="op">{{ g.opening }}</span>
             <span class="meta">
               <span v-if="g.timeClass" class="tc">{{ TIME_IC[g.timeClass] || '♟' }} {{ TIME_UZ[g.timeClass] || g.timeClass }}</span>
               <span>{{ fmtDate(g.endTime) }}</span>
@@ -134,123 +137,91 @@ function hue(name) {
   gap: 12px;
 }
 
-/* Statistika */
-.stats {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 12px 14px;
-  border-radius: var(--r);
-  background: var(--card-glass);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
-}
-.donut {
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  flex: 0 0 76px;
-  animation: spinIn 0.9s var(--ease) both;
-}
-@keyframes spinIn {
-  from {
-    transform: rotate(-120deg) scale(0.6);
-    opacity: 0;
-  }
-}
-.donut span {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--card);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-}
-.donut b {
-  font-size: 16px;
-}
-.donut small {
-  font-size: 9px;
-  color: var(--muted);
-}
-.st-items {
-  flex: 1;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-.st {
-  border-radius: 14px;
-  padding: 8px 10px;
-  display: flex;
-  flex-direction: column;
-  color: #fff;
-  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.4);
-}
-.st b {
-  font-size: 22px;
-  line-height: 1.1;
-}
-.st span {
-  font-size: 11px;
-  opacity: 0.9;
-}
-.st.w {
-  background: linear-gradient(135deg, #7ed957, #2f9a44);
-}
-.st.d {
-  background: linear-gradient(135deg, #b4c2cf, #6f8396);
-}
-.st.l {
-  background: linear-gradient(135deg, #ff8a8a, #e0405a);
-}
-
-/* Filtrlar */
-.chips {
-  position: relative;
+/* Statistika = filtr */
+.seg {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.sg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 7px 2px 6px;
+  border-radius: 12px;
   background: var(--card-glass);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 4px;
+  line-height: 1.15;
+  min-width: 0;
 }
-.chip-pill {
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 4px;
-  width: calc((100% - 8px) / 4);
-  border-radius: 10px;
-  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.35);
-  transition: transform 0.45s var(--spring), background 0.3s;
+.sg b {
+  font-size: 18px;
+  font-weight: 800;
 }
-.chip {
-  position: relative;
-  z-index: 1;
-  background: none;
-  padding: 9px 4px;
-  font-size: 13px;
+.sg span {
+  font-size: 11px;
   color: var(--muted);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
-.chip:hover:not(:disabled) {
-  background: none;
-  transform: none;
-  color: var(--text);
+.sg.win b {
+  color: #2f9a44;
 }
-.chip.on {
+.sg.loss b {
+  color: #e0405a;
+}
+.sg.draw b {
+  color: #6f8396;
+}
+.sg.all b {
+  color: var(--accent);
+}
+.sg.on {
+  border-color: transparent;
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.45);
+}
+.sg.on b,
+.sg.on span {
   color: #fff;
-  font-weight: 700;
 }
-.cnt {
-  font-size: 11px;
-  opacity: 0.85;
+.sg:hover:not(:disabled) {
+  transform: none;
+}
+.wbar {
+  position: relative;
+  display: flex;
+  height: 16px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--soft);
+}
+.wbar i {
+  display: block;
+  height: 100%;
+  transition: width 0.6s var(--ease);
+}
+.wbar .w {
+  background: #3ea34a;
+}
+.wbar .d {
+  background: #a3b2c0;
+}
+.wbar .l {
+  background: #e0405a;
+}
+.wbar em {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
 /* Ro'yxat */
@@ -445,32 +416,69 @@ function hue(name) {
 .empty {
   margin: 0;
 }
+.badge {
+  display: none;
+}
 
 @media (max-width: 520px) {
+  .gc {
+    gap: 8px;
+  }
+  .rows {
+    gap: 6px;
+  }
+  /* Telefon: chapda natija bloki (belgi + yozuv), avatar va o'ngdagi belgi yo'q */
   .row {
     gap: 10px;
-    padding: 10px 10px 10px 16px;
+    padding: 0 10px 0 0;
+    border-radius: 13px;
+    align-items: stretch;
+    background: var(--card-glass);
   }
-  .ava {
-    width: 40px;
-    height: 40px;
-    flex-basis: 40px;
-    font-size: 16px;
+  .row:hover:not(:disabled) {
+    transform: none;
   }
-  .res-tx {
-    display: none;
-  }
-  .res {
-    padding: 6px 8px;
-  }
+  .stripe,
+  .ava,
+  .res,
   .go {
     display: none;
   }
-  .stats {
-    gap: 10px;
+  .badge {
+    flex: 0 0 74px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px 2px;
+    background: linear-gradient(160deg, var(--c1), var(--c2));
+    color: #fff;
   }
-  .st b {
-    font-size: 18px;
+  .b-ic {
+    font-size: 17px;
+    line-height: 1;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+  }
+  .b-tx {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+  .main {
+    padding: 8px 0;
+    justify-content: center;
+  }
+  .nm b {
+    font-size: 14px;
+  }
+  .op {
+    font-size: 12px;
+  }
+  .meta {
+    font-size: 11px;
+    gap: 6px;
   }
 }
 </style>

@@ -4,6 +4,7 @@ import { Chessboard, BORDER_TYPE, INPUT_EVENT_TYPE } from 'cm-chessboard/src/Che
 import { Markers } from 'cm-chessboard/src/extensions/markers/Markers.js'
 import { Arrows, ARROW_TYPE } from 'cm-chessboard/src/extensions/arrows/Arrows.js'
 import { Chess } from 'chess.js'
+import { injectBoardSprites } from '../services/sprites.js'
 
 const props = defineProps({
   fen: { type: String, required: true },
@@ -22,6 +23,26 @@ const emit = defineEmits(['move', 'square', 'reject'])
 
 const MARK_LAST = { class: 'marker-last', slice: 'markerSquare' }
 const MARK_HINT = { class: 'marker-hint', slice: 'markerCircle' }
+// Chess.com uslubidagi tanlash: tanlangan katak + yurish mumkin bo'lgan nuqtalar
+const MARK_SEL = { class: 'marker-sel', slice: 'markerSquare' }
+const MARK_DOT = { class: 'marker-move', slice: 'markerDot' }
+const MARK_CAP = { class: 'marker-capture', slice: 'markerCircle' }
+
+function clearSelection() {
+  if (!board) return
+  board.removeMarkers(MARK_SEL)
+  board.removeMarkers(MARK_DOT)
+  board.removeMarkers(MARK_CAP)
+}
+function showSelection(from, chess) {
+  clearSelection()
+  board.addMarker(MARK_SEL, from)
+  if (!chess) return
+  for (const m of chess.moves({ square: from, verbose: true })) {
+    if (m.promotion && m.promotion !== 'q') continue
+    board.addMarker(m.captured ? MARK_CAP : MARK_DOT, m.to)
+  }
+}
 
 const ANIM_MS = 180
 const el = ref(null)
@@ -62,7 +83,12 @@ function diffSquares(a, b) {
 }
 
 function inputHandler(event) {
+  if (event.type === INPUT_EVENT_TYPE.moveInputCanceled || event.type === INPUT_EVENT_TYPE.moveInputFinished) {
+    clearSelection()
+    return true
+  }
   if (props.free) {
+    if (event.type === INPUT_EVENT_TYPE.moveInputStarted) showSelection(event.squareFrom, null)
     if (event.type === INPUT_EVENT_TYPE.validateMoveInput) {
       if (event.squareFrom === event.squareTo) return false
       queueMicrotask(() => emit('move', { from: event.squareFrom, to: event.squareTo, free: true }))
@@ -72,7 +98,10 @@ function inputHandler(event) {
   }
   const chess = new Chess(props.fen)
   if (event.type === INPUT_EVENT_TYPE.moveInputStarted) {
-    return chess.moves({ square: event.squareFrom }).length > 0
+    const ok = chess.moves({ square: event.squareFrom }).length > 0
+    if (ok) showSelection(event.squareFrom, chess)
+    else clearSelection()
+    return ok
   }
   if (event.type === INPUT_EVENT_TYPE.validateMoveInput) {
     try {
@@ -93,6 +122,7 @@ function inputHandler(event) {
 
 function applyMovable() {
   if (!board) return
+  clearSelection()
   if (board.isMoveInputEnabled()) board.disableMoveInput()
   if (props.movable && !props.placing)
     board.enableMoveInput(inputHandler, props.movable === 'both' ? undefined : props.movable)
@@ -110,6 +140,7 @@ function onBoardClick(e) {
 }
 
 onMounted(() => {
+  injectBoardSprites()
   board = new Chessboard(el.value, {
     position: props.fen,
     orientation: props.orientation,
